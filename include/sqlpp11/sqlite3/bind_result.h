@@ -74,11 +74,10 @@ namespace sqlpp
       template <typename ResultRow>
       void next(ResultRow& result_row)
       {
-        if (!_handle)
-        {
+  
           result_row._invalidate();
           return;
-        }
+  
 
         if (next_impl())
         {
