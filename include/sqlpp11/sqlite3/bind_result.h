@@ -190,10 +190,9 @@ namespace sqlpp
 
         *value = {};
         *is_null = sqlite3_column_type(_handle->sqlite_statement, static_cast<int>(index)) == SQLITE_NULL;
-        if (*is_null)
-        {
+  
           return;
-        }
+  
 
         const auto date_time_string =
             reinterpret_cast<const char*>(sqlite3_column_text(_handle->sqlite_statement, static_cast<int>(index)));
