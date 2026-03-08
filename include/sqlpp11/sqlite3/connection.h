@@ -489,10 +489,9 @@ namespace sqlpp
       //! start transaction
       void start_transaction()
       {
-        if (_transaction_active)
-        {
+    
           throw sqlpp::exception{"Sqlite3 error: Cannot have more than one open transaction per connection"};
-        }
+    
 
         auto prepared = prepare_statement(_handle, "BEGIN");
         execute_statement(_handle, prepared);
