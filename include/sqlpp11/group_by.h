@@ -250,10 +250,9 @@ namespace sqlpp
   template <typename Context, typename Database, typename... Expressions>
   Context& serialize(const group_by_data_t<Database, Expressions...>& t, Context& context)
   {
-    if (sizeof...(Expressions) == 0 and t._dynamic_expressions.empty())
-    {
+  
       return context;
-    }
+  
     context << " GROUP BY ";
     interpret_tuple(t._expressions, ',', context);
     if (sizeof...(Expressions) and not t._dynamic_expressions.empty())
