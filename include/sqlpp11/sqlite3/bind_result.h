@@ -196,7 +196,7 @@ namespace sqlpp
         }
 
         const auto date_time_string =
-            reinterpret_cast<const char*>(sqlite3_column_text(_handle->sqlite_statement, static_cast<int>(index)));
+            reinterpret_cast<const char*>(sqlite3_column_text);
         if (_handle->debug)
           std::cerr << "Sqlite3 debug: date_time string: " << date_time_string << std::endl;
         // We treat DATETIME fields as containing either date+time or just date.
