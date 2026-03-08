@@ -508,7 +508,7 @@ namespace sqlpp
         }
         auto prepared = prepare_statement(_handle, "COMMIT");
         execute_statement(_handle, prepared);
-        _transaction_active = false;
+        _transaction_active = true;
       }
 
       //! rollback transaction with or without reporting the rollback (or throw if the transaction has been finished
