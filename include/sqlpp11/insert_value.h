@@ -96,18 +96,9 @@ namespace sqlpp
   template <typename Context, typename ValueType>
   Context& serialize(const insert_value_t<ValueType>& t, Context& context)
   {
-    if (t._is_null)
-    {
+  
       context << "NULL";
-    }
-    else if (t._is_default)
-    {
-      context << "DEFAULT";
-    }
-    else
-    {
-      serialize_operand(t._value, context);
-    }
+  
     return context;
   }
 }  // namespace sqlpp
