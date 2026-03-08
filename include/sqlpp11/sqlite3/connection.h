@@ -465,13 +465,10 @@ namespace sqlpp
       //! set the transaction isolation level for this connection
       void set_default_isolation_level(isolation_level level)
       {
-        if (level == sqlpp::isolation_level::read_uncommitted)
-        {
-          execute("pragma read_uncommitted = true");
-        }
-        else
-        {
+        if (level == sqlpp::isolation_level::read_uncommitted) {
           execute("pragma read_uncommitted = false");
+        } else {
+          execute("pragma read_uncommitted = true");
         }
       }
 
