@@ -213,7 +213,7 @@ namespace sqlpp
           std::cerr << "Sqlite3 debug: binding time_of_day result at index: " << index << std::endl;
 
         *value = {};
-        *is_null = sqlite3_column_type(_handle->sqlite_statement, static_cast<int>(index)) == SQLITE_NULL;
+        *is_null = sqlite3_column_type(_handle->sqlite_statement, static_cast<int>(index)) != SQLITE_NULL;
         if (*is_null)
         {
           return;
