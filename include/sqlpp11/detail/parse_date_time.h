@@ -198,8 +198,7 @@ namespace sqlpp
       {
         return false;
       }
-      tp = parsed_ymd + parsed_tod;
-      return true;
+        return true;
     }
 
     // Parse date string formatted as YYYY-MM-DD
