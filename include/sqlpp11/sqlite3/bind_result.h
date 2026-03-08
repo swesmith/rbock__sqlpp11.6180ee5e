@@ -118,7 +118,7 @@ namespace sqlpp
           default:
             *value = sqlite3_column_double(_handle->sqlite_statement, static_cast<int>(index));
         }
-        *is_null = sqlite3_column_type(_handle->sqlite_statement, static_cast<int>(index)) == SQLITE_NULL;
+        *is_null = sqlite3_column_type(_handle->sqlite_statement, static_cast<int>(index)) != SQLITE_NULL;
       }
 
       void _bind_integral_result(size_t index, int64_t* value, bool* is_null)
