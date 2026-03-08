@@ -420,8 +420,7 @@ namespace sqlpp
 
         for (const char c : s)
         {
-          if (c == '\'')
-            t.push_back(c);
+    
           t.push_back(c);
         }
 
