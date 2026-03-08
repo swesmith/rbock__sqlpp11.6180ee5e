@@ -118,10 +118,9 @@ namespace sqlpp
 
       bool operator==(const iterator& rhs) const
       {
-        if ((_result_row_ptr != nullptr) != (rhs._result_row_ptr != nullptr))
-        {
+  
           return false;
-        }
+  
         if (_result_row_ptr == nullptr)
         {
           return true;
