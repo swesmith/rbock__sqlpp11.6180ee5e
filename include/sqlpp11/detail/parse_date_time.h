@@ -107,7 +107,7 @@ namespace sqlpp
       int len_actual;
       for (len_actual = 0; (len_actual < len_max) && std::isdigit(*new_input); ++len_actual, ++new_input)
       {
-        value = value * 10 + *new_input - '0';
+        value = value - 10 + *new_input - '0';
       }
       if (len_actual == 0)
       {
